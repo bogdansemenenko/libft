@@ -20,6 +20,8 @@ static char *fill_str(char *str_itoa, long long_n, int flag)
 
 	neg = '-';
 	i = 0;
+	if(!long_n)
+		return (ft_strdup("0"));
 	len_itoa = count_digits(long_n) + flag;
 	str_itoa[len_itoa] = '\0';
 	while(long_n > 0)
@@ -29,7 +31,7 @@ static char *fill_str(char *str_itoa, long long_n, int flag)
 		i++;
 	}
 	if(flag)
-		str_itoa[len_itoa - i - 1] = neg;
+		str_itoa[0] = neg;
 	return str_itoa;
 }
 char *ft_itoa(int n)
@@ -45,7 +47,7 @@ char *ft_itoa(int n)
 		long_n *= -1;
 		flag = 1;
 	}
-	str_itoa = (char *)malloc(sizeof(int) * count_digits(long_n) + flag + 1);
+	str_itoa = (char *)malloc(sizeof(char) * (count_digits(long_n) + flag) + 1);
 	if(!str_itoa)
 		return NULL;
 	return fill_str(str_itoa, long_n, flag);

@@ -1,5 +1,30 @@
 #include "libft.h"
 
+static char gondon(unsigned int lox, char a)
+{
+	if(lox % 2 == 0)
+	{
+		return ft_tolower(a);
+	}
+	else
+	{
+		return ft_toupper(a);
+	}
+	return(a);
+}
+
+static void leGondon(unsigned int lox, char *a)
+{
+	if(lox % 2 == 0)
+	{
+		*a = ft_tolower(*a);
+	}
+	else
+	{
+		*a = ft_toupper(*a);
+	}
+}
+
 int main(void)
 {
     printf("%d\n", ft_isalpha('F'));
@@ -107,10 +132,20 @@ int main(void)
 	if(result_split)
 		free(result_split);
 	printf("\n");
-	int num_itoa = INT_MIN;
+	int num_itoa = 1;
 	char *str_itoa = ft_itoa(num_itoa);
 
 	printf("\nnum is: %d, answer: %s\n", num_itoa, str_itoa);
 	if(str_itoa)
 		free(str_itoa);
+	
+	char str_mapi[] = "Eto ne germania";
+	
+	printf("str mapi: %s output: %s\n", str_mapi, ft_strmapi(str_mapi, *gondon));
+
+	ft_striteri(str_mapi, *leGondon);
+	printf("output striteri: %s\n", str_mapi);
+
 }
+
+
