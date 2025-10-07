@@ -1,9 +1,8 @@
-NAME = libft
+NAME = libft.a
 
 SRC = ft_isalnum.c \
       ft_isalpha.c \
 	  ft_isdigit.c \
-	  main.c \
 	  ft_isascii.c \
 	  ft_isprint.c \
 	  ft_strlen.c \
@@ -42,7 +41,7 @@ CFLAGS = -Wall -Wextra -Werror -g
 all: $(NAME)
 
 $(NAME): $(OBJ)
-	$(CC) $(CFLAGS) -o $(NAME) $(OBJ)
+	ar -rsc $(NAME) $(OBJ)
 
 clean:
 	rm -f $(OBJ)

@@ -6,7 +6,7 @@
 /*   By: bsemenen <bsemenen@student.42vienna.c      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 14:25:43 by bsemenen          #+#    #+#             */
-/*   Updated: 2025/10/04 00:50:28 by bsemenen         ###   ########.fr       */
+/*   Updated: 2025/10/07 19:43:55 by bsemenen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "libft.h"
@@ -17,7 +17,7 @@ char	*ft_strchr(const char *s, int c)
 	i = 0;
 	while (s[i])
 	{
-		if(s[i] == c)
+		if(s[i] == (char)c)
 			return ((char *)&s[i]);
 		i++;
 	}

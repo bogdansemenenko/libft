@@ -6,23 +6,30 @@
 /*   By: bsemenen <bsemenen@student.42vienna.c      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 18:20:29 by bsemenen          #+#    #+#             */
-/*   Updated: 2025/10/02 19:30:11 by bsemenen         ###   ########.fr       */
+/*   Updated: 2025/10/07 19:37:57 by bsemenen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "libft.h"
 int ft_memcmp(const void *s1, const void *s2, size_t n)
 {
-	unsigned char *str1;
-	unsigned char *str2;
+	const unsigned char *str1;
+	const unsigned char *str2;
 
 	size_t i;
 
 	i = 0;
-	str1 = (unsigned char *) s1;
-	str2 = (unsigned char *) s2;
+	str1 = s1;
+	str2 = s2;
+	
+	while (n--)
+	{
+		if(*str1 != *str2)
+			return (*str1 - *str2);
 
-	while (str1[i] == str2[i] && i < n)
-		i++;	
-
-	return (str1[i] - str2[i]);
+		str1++;
+		str2++;
+	}
+	return (0);
 }
+
+

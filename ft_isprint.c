@@ -6,13 +6,13 @@
 /*   By: bsemenen <bsemenen@student.42vienna.c      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 14:53:35 by bsemenen          #+#    #+#             */
-/*   Updated: 2025/09/30 19:33:43 by bsemenen         ###   ########.fr       */
+/*   Updated: 2025/10/07 19:40:55 by bsemenen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 int ft_isprint(int c)
 {
-	if(c >= 33 && c < 127)
+	if(c >= 32 && c < 127)
 		return 1;
 	return 0;
 }
