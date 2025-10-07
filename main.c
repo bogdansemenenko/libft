@@ -106,4 +106,11 @@ int main(void)
 	}
 	if(result_split)
 		free(result_split);
+	printf("\n");
+	int num_itoa = INT_MIN;
+	char *str_itoa = ft_itoa(num_itoa);
+
+	printf("\nnum is: %d, answer: %s\n", num_itoa, str_itoa);
+	if(str_itoa)
+		free(str_itoa);
 }

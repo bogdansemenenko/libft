@@ -1,0 +1,52 @@
+#include "libft.h"
+
+static int count_digits(long n)
+{
+	int i;
+	
+	i = 0;
+	while(n > 0)
+	{
+		n /= 10;	
+		i++;
+	}
+	return i;
+}
+static char *fill_str(char *str_itoa, long long_n, int flag)
+{
+	int len_itoa;
+	int i;
+	char neg;
+
+	neg = '-';
+	i = 0;
+	len_itoa = count_digits(long_n) + flag;
+	str_itoa[len_itoa] = '\0';
+	while(long_n > 0)
+	{
+		str_itoa[len_itoa - i - 1] = (long_n % 10) + 48;
+		long_n /= 10;
+		i++;
+	}
+	if(flag)
+		str_itoa[len_itoa - i - 1] = neg;
+	return str_itoa;
+}
+char *ft_itoa(int n)
+{
+	int flag;
+	long long_n;
+	char *str_itoa;
+
+	long_n = n;
+	flag = 0;
+	if(n < 0)
+	{
+		long_n *= -1;
+		flag = 1;
+	}
+	str_itoa = (char *)malloc(sizeof(int) * count_digits(long_n) + flag + 1);
+	if(!str_itoa)
+		return NULL;
+	return fill_str(str_itoa, long_n, flag);
+}

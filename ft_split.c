@@ -10,21 +10,18 @@
 /*                                                                            */
 /* ************************************************************************** */
 #include "libft.h"
-char **ft_split(char const *s, char c)
+
+static int	count_word(char const *s, char c)
 {
-	int i;
-	int slen;
-	char **split;
-	int word_count;
+	int	word_count;
+	int	i;
 
 	word_count = 0;
-	slen = ft_strlen(s);
 	i = 0;
-
-	while(s[i] == c)
+	while (s[i] == c)
 		i++;
 	while (s[i])
-	{	
+	{
 		while (s[i] != c)
 		{
 			i++;
@@ -32,44 +29,59 @@ char **ft_split(char const *s, char c)
 		word_count++;
 		i++;
 	}
+	return (word_count);
+}
 
-	split = (char **)malloc(sizeof(char *) * word_count + 1);
-	if(!split)
-		return NULL;
+static char	**fill_split(char **split, const char *s, char c)
+{
+	int	i;
+	int	j;
+	int	iter;
+
 	i = 0;
-	int len_word = 0;
-	int j = 0;
-	while(s[i])
+	j = 0;
+	iter = 0;
+	while (s[iter] == c)
+		iter++;
+	while (s[iter])
 	{
-		while(s[i] != c && s[i])
+		while (s[iter] != c && s[iter])
+		{
+			split[i][j++] = s[iter++];
+		}
+		j = 0;
+		i++;
+		iter++;
+	}
+	return (split);
+}
+char	**ft_split(char const *s, char c)
+{
+	int		i;
+	char	**split;
+	int		len_word;
+	int		j;
+
+	split = (char **)malloc(sizeof(char *) * count_word(s, c) + 1);
+	if (!split)
+		return (NULL);
+	i = 0;
+	len_word = 0;
+	j = 0;
+	while (s[i])
+	{
+		while (s[i] != c && s[i])
 		{
 			len_word++;
 			i++;
 		}
 		split[j] = (char *)malloc(sizeof(char) * len_word + 1);
-		if(!split[j])
-			return NULL;
+		if (!split[j])
+			return (NULL);
 		printf("len_word: %d\n", len_word);
 		len_word = 0;
 		j++;
 		i++;
 	}
-	i = 0;
-	j = 0;
-	int jopa = 0;
-	while(s[jopa] == c)
-		jopa++;
-	while (s[jopa])
-	{
-		while(s[jopa] != c && s[jopa])
-		{
-			split[j][i++] = s[jopa++];
-		}
-		printf("j: %d split:%s\n", j, split[j]);
-		i = 0;
-		j++;
-		jopa++;
-	}
-	return split;
-	
+	return (fill_split(split, s, c));
 }
