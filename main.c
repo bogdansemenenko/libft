@@ -119,15 +119,22 @@ int main(void)
 // 
 	// if(str_answer)
 		// free(str_answer);
-	char str_split[] ="Hello   World";
+	char str_split[] ="  tripouille  42  ";
 	// char c228 = ' ';
 	char **result_split;
 	
-	result_split = ft_split(str_split, 32);
+	result_split = ft_split(str_split, ' ');
+	for (int i = 0; result_split[i]; i++)
+	{
+		printf("%s\n", result_split[i]);
+	}
+	if(result_split[2] == NULL)
+		printf("TRUE\n");
 	for (int i = 0; result_split[i]; i++) {
 		free(result_split[i]);
 	}
 	free(result_split);
+
 	// printf("str: %s, char: %c, ft_split result: ", str_split, c228);
 	// 
 	// for(unsigned long i = 0; i < 4; i++)
