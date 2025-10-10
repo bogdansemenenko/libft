@@ -12,22 +12,22 @@
 
 #include "libft.h"
 
-char *ft_strdup(const char *s)
+char	*ft_strdup(const char *s)
 {
-	char *dup;
-	int	i;
-	int len;
-	
+	char	*dup;
+	int		i;
+	int		len;
+
 	i = 0;
 	len = ft_strlen(s);
 	dup = (char *)malloc(sizeof(char) * len + 1);
-	if(!dup)
+	if (!dup)
 		return (NULL);
-	while(s[i] && i < len)
+	while (s[i] && i < len)
 	{
 		dup[i] = s[i];
 		i++;
 	}
 	dup[i] = '\0';
-	return dup;
+	return (dup);
 }

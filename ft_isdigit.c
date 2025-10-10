@@ -6,13 +6,12 @@
 /*   By: bsemenen <bsemenen@student.42vienna.c      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/09/29 14:02:35 by bsemenen          #+#    #+#             */
-/*   Updated: 2025/09/29 14:02:37 by bsemenen         ###   ########.fr       */
+/*   Updated: 2025/10/10 21:23:24 by bsemenen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
-int ft_isdigit(int c)
+int	ft_isdigit(int c)
 {
-    if(c >= '0' && c <= '9')
-        return 1;
-    return 0; 
+	if (c >= '0' && c <= '9')
+		return (1);
+	return (0);
 }

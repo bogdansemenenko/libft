@@ -13,12 +13,12 @@
 
 size_t	ft_strlcpy(char *dst, const char *src, size_t size)
 {
-	int				str_len;
-	size_t			i;
+	int		str_len;
+	size_t	i;
 
 	str_len = ft_strlen(src);
 	i = 0;
-	if(size == 0)
+	if (size == 0)
 		return (str_len);
 	while (src[i] && i < size - 1)
 	{

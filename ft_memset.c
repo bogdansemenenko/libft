@@ -10,14 +10,17 @@
 /*                                                                            */
 /* ************************************************************************** */
 #include "libft.h"
-void *ft_memset(void *s, int c, size_t n)
+
+void	*ft_memset(void *s, int c, size_t n)
 {
-	unsigned char *dst = s;
-	while(n > 0)
+	unsigned char	*dst;
+
+	dst = s;
+	while (n > 0)
 	{
-		*dst = (unsigned char) c; 
+		*dst = (unsigned char)c;
 		dst++;
 		n--;
 	}
-	return s;
+	return (s);
 }

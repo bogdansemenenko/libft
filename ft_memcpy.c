@@ -10,10 +10,14 @@
 /*                                                                            */
 /* ************************************************************************** */
 #include "libft.h"
-void *ft_memcpy(void *dest, const void *src, size_t n)
+
+void	*ft_memcpy(void *dest, const void *src, size_t n)
 {
-	unsigned char *str = (unsigned char *) src;
-	unsigned char *dst = (unsigned char *) dest;
+	unsigned char	*str;
+	unsigned char	*dst;
+
+	str = (unsigned char *)src;
+	dst = (unsigned char *)dest;
 	while (n > 0)
 	{
 		*dst = *str;
@@ -21,5 +25,5 @@ void *ft_memcpy(void *dest, const void *src, size_t n)
 		dst++;
 		n--;
 	}
-	return dest;
+	return (dest);
 }

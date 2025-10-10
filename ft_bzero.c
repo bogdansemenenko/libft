@@ -10,13 +10,16 @@
 /*                                                                            */
 /* ************************************************************************** */
 #include "libft.h"
-void ft_bzero(void *s, size_t n)
+
+void	ft_bzero(void *s, size_t n)
 {
-	unsigned char *dst = s;
-    while(n > 0)
-    {
-        *dst = 0;
-        dst++;
-        n--;
-    }
+	unsigned char	*dst;
+
+	dst = s;
+	while (n > 0)
+	{
+		*dst = 0;
+		dst++;
+		n--;
+	}
 }

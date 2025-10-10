@@ -10,7 +10,8 @@
 /*                                                                            */
 /* ************************************************************************** */
 #include "libft.h"
-//cheack this funtion also 
+
+// cheack this funtion also
 void	*ft_calloc(size_t nmemb, size_t size)
 {
 	void	*unique_ptr;
@@ -19,16 +20,16 @@ void	*ft_calloc(size_t nmemb, size_t size)
 	if (nmemb * size > 2147483647)
 	{
 		return (NULL);
-	}	
+	}
 	if (nmemb == 0 || size == 0)
 	{
 		unique_ptr = malloc(1);
-			if(!unique_ptr)
-				return (NULL);
+		if (!unique_ptr)
+			return (NULL);
 		return (unique_ptr);
 	}
 	solution = (void *)malloc(nmemb * size);
-	if(!solution)
+	if (!solution)
 		return (NULL);
 	return (solution);
 }
