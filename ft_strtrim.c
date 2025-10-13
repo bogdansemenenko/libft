@@ -6,7 +6,7 @@
 /*   By: bsemenen <bsemenen@student.42vienna.c      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/03 20:42:29 by bsemenen          #+#    #+#             */
-/*   Updated: 2025/10/04 19:20:43 by bsemenen         ###   ########.fr       */
+/*   Updated: 2025/10/13 19:13:34 by bsemenen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "libft.h"
@@ -27,5 +27,10 @@ char	*ft_strtrim(char const *s1, char const *set)
 	while (ft_strchr(set, s1[len_s1 - i - 1]) != NULL)
 		i++;
 	end_ind = i;
-	return (ft_substr(s1, start_ind, len_s1 - (start_ind + end_ind) + 1));
+	return (ft_substr(s1, start_ind, len_s1 - (start_ind + end_ind)));
 }
+/*
+int main(void)
+{
+	printf("trim : %s\n", ft_strtrim("tripouille   xxx", " x"));
+}*/

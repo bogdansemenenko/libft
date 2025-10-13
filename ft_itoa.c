@@ -6,7 +6,7 @@
 /*   By: bsemenen <bsemenen@student.42vienna.c      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/10 21:17:42 by bsemenen          #+#    #+#             */
-/*   Updated: 2025/10/10 21:17:46 by bsemenen         ###   ########.fr       */
+/*   Updated: 2025/10/13 19:28:32 by bsemenen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "libft.h"
@@ -60,8 +60,23 @@ char	*ft_itoa(int n)
 		long_n *= -1;
 		flag = 1;
 	}
-	str_itoa = (char *)malloc(sizeof(char) * (count_digits(long_n) + flag) + 1);
+	if (n == 0)
+	{
+		str_itoa = (char *)malloc(sizeof(char) * 2);
+		if (!str_itoa)
+			return (NULL);
+		return (str_itoa[0] = '0', str_itoa[1] = '\0', str_itoa);
+	}
+	str_itoa = (char *)malloc(sizeof(char) * (count_digits(long_n) + flag + 1));
 	if (!str_itoa)
 		return (NULL);
 	return (fill_str(str_itoa, long_n, flag));
 }
+/*
+int	main(void)
+{
+	char *s = ft_itoa(0);
+	printf("%s\n", s);
+	if(s)
+		free(s);
+}*/

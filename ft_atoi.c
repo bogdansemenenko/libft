@@ -6,7 +6,7 @@
 /*   By: bsemenen <bsemenen@student.42vienna.c      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/02 19:54:42 by bsemenen          #+#    #+#             */
-/*   Updated: 2025/10/02 20:38:32 by bsemenen         ###   ########.fr       */
+/*   Updated: 2025/10/13 17:42:39 by bsemenen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 #include "libft.h"
@@ -34,7 +34,8 @@ int	ft_atoi(const char *nptr)
 	{
 		minus *= (-1);
 		i++;
-	}
+	}else if (nptr[i] == '+')
+		i++;
 	while (ft_isdigit(nptr[i]))
 	{
 		answer = answer * 10 + (nptr[i] - '0');

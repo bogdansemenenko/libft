@@ -31,25 +31,44 @@ SRC = ft_isalnum.c \
 	  ft_strmapi.c \
 	  ft_striteri.c \
 	  ft_putchar_fd.c \
-	  ft_putstr_fd.c
+	  ft_putstr_fd.c \
+	  ft_putendl_fd.c \
+	  ft_putnbr_fd.c
+
+BONUS_SRC = ft_lstnew_bonus.c \
+			ft_lstadd_front_bonus.c \
+			ft_lstsize_bonus.c \
+			ft_lstlast_bonus.c \
+			ft_lstadd_back_bonus.c \
+			ft_lstdelone_bonus.c \
+			ft_lstclear_bonus.c
+
+
+BONUS_OBJ = $(BONUS_SRC:.c=.o)
 
 OBJ = $(SRC:.c=.o)
 
 CC = cc
-CFLAGS = -Wall -Wextra -Werror -g
+CFLAGS = -Wall -Wextra -Werror
 
 all: $(NAME)
 
 $(NAME): $(OBJ)
 	ar -rsc $(NAME) $(OBJ)
 
+bonus: $(NAME) .bonus_built
+
+.bonus_built: $(OBJ) $(BONUS_OBJ)
+	ar -rsc $(NAME) $(OBJ) $(BONUS_OBJ)
+	touch .bonus_built
+
 clean:
-	rm -f $(OBJ)
+	rm -f $(OBJ) $(BONUS_OBJ)
+	rm -f .bonus_built
 
 fclean: clean
 	rm -f $(NAME)
 
 re: fclean all
 
-.PHONY: all clean fclean re
-
+.PHONY: all clean fclean re bonus
