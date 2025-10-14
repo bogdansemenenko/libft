@@ -6,19 +6,18 @@
 /*   By: bsemenen <bsemenen@student.42vienna.c      +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2025/10/13 22:23:49 by bsemenen          #+#    #+#             */
-/*   Updated: 2025/10/13 23:46:13 by bsemenen         ###   ########.fr       */
+/*   Updated: 2025/10/14 15:07:59 by bsemenen         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
-
 #include "libft.h"
 
-void ft_lstadd_back(t_list **lst, t_list *new)
+void	ft_lstadd_back(t_list **lst, t_list *new)
 {
-	t_list *head;
+	t_list	*head;
 
-	if(!new)
+	if (!new)
 		return ;
-	if(!*lst)
+	if (!*lst)
 	{
 		*lst = new;
 		return ;
